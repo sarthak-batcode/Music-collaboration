@@ -109,3 +109,13 @@ PROJECT STRUCTURE (the important files)
       WEB-INF/views/admin-dashboard.jsp
       WEB-INF/views/musician-dashboard.jsp
       WEB-INF/views/my-space.jsp
+
+## Live Demo
+
+Visit MusicCollab here:
+
+**[MusicCollab Live Website](https://musiccollab-pb16.onrender.com)**
+
+## Deployment
+
+The application is deployed on Render using Docker, Java 21, and Apache Tomcat 11.
