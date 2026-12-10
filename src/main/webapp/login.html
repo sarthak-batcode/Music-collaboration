@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MusicCollab</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101124;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #191a35;
+            padding: 35px;
+            border-radius: 14px;
+            width: 320px;
+        }
+
+        h1 {
+            color: #b9a0ff;
+            text-align: center;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin-top: 14px;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input {
+            border: 1px solid #454566;
+            background: #101124;
+            color: white;
+        }
+
+        button {
+            background: #9270ff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #b9a0ff;
+        }
+
+        p.links {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        #error {
+            display: none;
+            margin-top: 14px;
+            padding: 10px;
+            border-radius: 7px;
+            background: #3a1b2d;
+            color: #ff9fb5;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Login</h1>
+
+    <div id="error"></div>
+
+    <form action="login" method="post">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Log In</button>
+    </form>
+
+    <p class="links">
+        New here? <a href="register.html">Create an account</a><br><br>
+        <a href="index.html">Back to home</a>
+    </p>
+</div>
+
+<script>
+    // show a friendly message when login fails
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+    const box = document.getElementById("error");
+    if (error === "invalid") {
+        box.textContent = "Wrong email or password. Please try again.";
+        box.style.display = "block";
+    } else if (error === "missing") {
+        box.textContent = "Please fill in both email and password.";
+        box.style.display = "block";
+    } else if (error === "loginRequired") {
+        box.textContent = "Please log in first.";
+        box.style.display = "block";
+    }
+</script>
+</body>
+</html>
